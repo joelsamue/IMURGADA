@@ -1,0 +1,90 @@
+package com.igrejametodista.gestao_cingregacao.repository;
+
+import com.igrejametodista.gestao_cingregacao.model.Categoria;
+import com.igrejametodista.gestao_cingregacao.model.Membro;
+
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.jpa.test.autoconfigure.DataJpaTest;
+import java.util.List;
+import static org.assertj.core.api.Assertions.assertThat;
+
+@DataJpaTest
+class MembroRepositoryTest
+{
+    @Autowired
+    private MembroRepository membroRepository;
+
+    @Test
+    void deveSalvarEMostrarMembro()
+    {
+        Membro membro = new Membro();
+        membro.setNomeCompleto("Joel Samuel");
+        membro.setCategoria(Categoria.MEMBRO_EFETIVO);
+        membro.setBatizado(true);
+        membro.setMembroEfetivo(true);
+        Membro salvo = membroRepository.save(membro);
+        assertThat(salvo.getId()).isNotNull(); 
+        assertThat(salvo.getNomeCompleto()).isEqualTo("Joel Samuel");
+        
+    }
+}
+
+
+./mvnw test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.igrejametodista:gestao-cingregacao >---------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ gestao-cingregacao ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ gestao-cingregacao ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 25] to target/classes
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ gestao-cingregacao ---
+[INFO] skip non existing resourceDirectory /home/joel-samuel/Documentos/Projectos/IMURADA/gestao-cingregacao/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ gestao-cingregacao ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /home/joel-samuel/Documentos/Projectos/IMURADA/gestao-cingregacao/src/test/java/com/igrejametodista/gestao_cingregacao/repository/MembroRepositoryTest.java:[9,55] cannot find symbol
+  symbol:   class DataJpaTest
+  location: package org.springframework.boot.jpa.test.autoconfigure
+[ERROR] /home/joel-samuel/Documentos/Projectos/IMURADA/gestao-cingregacao/src/test/java/com/igrejametodista/gestao_cingregacao/repository/MembroRepositoryTest.java:[13,2] cannot find symbol
+  symbol: class DataJpaTest
+[INFO] 2 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.040 s
+[INFO] Finished at: 2026-08-20T17:29:39+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project gestao-cingregacao: Compilation failure: Compilation failure: 
+[ERROR] /home/joel-samuel/Documentos/Projectos/IMURADA/gestao-cingregacao/src/test/java/com/igrejametodista/gestao_cingregacao/repository/MembroRepositoryTest.java:[9,55] cannot find symbol
+[ERROR]   symbol:   class DataJpaTest
+[ERROR]   location: package org.springframework.boot.jpa.test.autoconfigure
+[ERROR] /home/joel-samuel/Documentos/Projectos/IMURADA/gestao-cingregacao/src/test/java/com/igrejametodista/gestao_cingregacao/repository/MembroRepositoryTest.java:[13,2] cannot find symbol
+[ERROR]   symbol: class DataJpaTest
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+joel-samuel@joel-samuel-HP-ProBook-450-G1:~/Documentos/Projectos/IMURADA/gestao-cingregacao$ 

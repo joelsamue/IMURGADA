@@ -1,0 +1,20 @@
+CREATE TABLE membros (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    nome_completo VARCHAR(150) NOT NULL,
+    data_nascimento DATE,
+    genero VARCHAR(20) NOT NULL,
+    morada TEXT,
+    telefone VARCHAR(20),
+    email VARCHAR(50),
+    estado_civil VARCHAR(20) NOT NULL,
+    bilhete_identidade VARCHAR(50),
+    foto_url TEXT,
+    batizado BOOLEAN DEFAULT FALSE,
+    data_batismo DATE,
+    membro_efetivo BOOLEAN DEFAULT FALSE,
+    data_ingresso DATE,
+    categoria VARCHAR(20) NOT NULL,
+    classe_pertencente VARCHAR(20),
+    classe_celula_id UUID,
+    criado_em TIMESTAMP DEFAULT now()
+);

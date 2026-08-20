@@ -1,0 +1,19 @@
+spring: 
+    datasource:
+        url: jdbc:postgressql://localhost:5342/gestao_cingregacao
+        username: postgres
+        password: joel20dez#
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        show-sql: true
+    flyway:
+        enabled: true
+    data: 
+        redis: 
+            host: localhost
+            port: 6379
+
+jwt:
+    secret: troque-este-segredo-em-producao
+    expiration-minutes: 15
