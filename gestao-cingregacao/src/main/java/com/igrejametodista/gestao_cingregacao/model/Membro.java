@@ -1,5 +1,6 @@
 package com.igrejametodista.gestao_cingregacao.model;
 
+import com.igrejametodista.gestao_cingregacao.model.Categoria;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
